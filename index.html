@@ -78,10 +78,10 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 .featured .art{height:100%;object-fit:cover;min-height:262px;clip-path:none}
 .featured .caption{margin:13px 0}
 .featured .caption b{font-size:clamp(24px,2.3vw,36px)}
-.featureLabel,.watch{display:block;font:600 13px var(--mono);letter-spacing:.04em;color:#88dce6}
+.featureLabel,.explore{display:block;font:600 13px var(--mono);letter-spacing:.04em;color:#88dce6}
 .featureLabel{text-transform:uppercase}
-.watch{color:var(--warm);margin-top:20px}
-#detail video{width:100%;display:block;aspect-ratio:16/9;background:#090817}
+.explore{color:var(--warm);margin-top:20px}
+#detail .gameStill{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;max-height:34svh}
 @media(max-width:800px){
 .card.featured:not([hidden]){grid-template-columns:100%;gap:0}
 .featured .art{min-height:0;height:auto}
@@ -375,11 +375,11 @@ function showProject(n){
  const j=catalog[n], box=$('#detail'),url=j[4].startsWith('https:')?j[4]:'https://github.com/daniel-aguilar03/'+j[4];
  box.innerHTML='<div class="detailBody"><h3 id="detailTitle">'+j[0]+'</h3><div class="tags">'+j[3]+'</div><p>'+j[5]+'</p><p>'+j[6]+'</p><div class="detailLinks"><a href="'+url+'">View on GitHub '+ext+'</a>'+(j[9]?'<a href="'+j[9]+'">'+(j[4]==='dead-air-vr'?'Game website':'Walkthrough')+' '+ext+'</a>':'')+'</div></div>';
  if(j[4]==='dead-air-vr'){
-  box.innerHTML='<video aria-label="Dead Air trailer, 36 seconds" controls playsinline preload="metadata" poster="'+station+'media/shift-ad-cover.webp"><source src="'+station+'media/shift-ad.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="'+station+'media/shift-ad.vtt"></video>'+box.innerHTML
+  box.innerHTML='<img class="gameStill" src="'+station+'media/reactor-floor.webp" alt="The reactor room as seen by the player working on the valves.">'+box.innerHTML
  }else box.prepend(cover(n));
  $('dialog').showModal();$('dialog').scrollTop=0
 }
-$('dialog').onclose=()=>{const video=$('#detail video');if(video)video.pause()};
+
 $('#close').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')&&!$('#detail').contains(e.target))$('dialog').close()};
 const order=[6,0,1,2,3,4,5];
@@ -389,7 +389,7 @@ order.forEach(n=>{
  b.innerHTML='<span class="caption"><b>'+j[0]+'</b>'+ext+'</span><span class="desc">'+j[2]+'</span><span class="tags">'+j[3]+'</span>';
  if(j[4]==='dead-air-vr'){
   b.classList.add('featured');
-  b.innerHTML='<span class="featureCopy"><span class="featureLabel">Featured game · UGA</span>'+b.innerHTML+'<span class="watch">▶ &nbsp;Watch trailer · 0:36</span></span>'
+  b.innerHTML='<span class="featureCopy"><span class="featureLabel">Featured game · UGA</span>'+b.innerHTML+'<span class="explore">Explore the game →</span></span>'
  }
  const pic=cover(n);b.prepend(pic);$('#projects').appendChild(b);b.onclick=()=>showProject(n);
  const item={pic,n,fx:0,fy:0,hover:false};artwork.push(item);
