@@ -87,6 +87,10 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 .featured .art{min-height:0;height:auto}
 .featureCopy{padding:23px}
 }
+
+#detail .reviewPreview{display:block;background:#10131e}
+#detail .reviewPreview img{display:block;width:100%;height:auto;max-height:36svh;object-fit:contain}
+#detail .reviewPreview:focus-visible{outline:2px solid #ff9a62;outline-offset:-2px}
 </style>
 </head>
 <body id="home">
@@ -315,7 +319,7 @@ function world(width,height,mode){
 
 const $=s=>document.querySelector(s), hero=$('.hero'), canvas=$('#sky'), ctx=canvas.getContext('2d');
 const catalog=[
- ['Contextify','AI & ML','Explore AI code reviews on a map of a repository.','React · TypeScript · Python','https://github.com/sazbula/Contextify-','My team built and pitched this prototype as finalists at IE’s Tech Venture Bootcamp. The scanner uses recursive language models to analyse a repository in batches.','I connected the review API to the React dashboard, mapped issue severities to colours and added drag navigation. Select a file in the graph to inspect what the scanner found.','ff9a62','712e52'],
+ ['Contextify','AI & ML','Trace a code review finding through the files it affects.','React · TypeScript · FastAPI','contextify','My team built and pitched Contextify as finalists at IE’s Tech Venture Bootcamp. It maps dependencies between files and can review code in batches with a recursive language model.','I connected the review API to the dashboard, mapped issue severity to colour and added drag navigation. In my interactive sample, follow a payment retry through a checkout flow to see how it could charge a customer twice.','ff9a62','712e52','https://daniel-aguilar03.github.io/contextify/'],
  ['Anime Recommender','AI & ML','See how a change of viewer changes the recommendations.','Python · MiniLM · React','Anime-RS','We compared collaborative filtering with models that use title descriptions. Across 5,000 sampled users, five-fold validation gave an average rating error (RMSE) of 1.24 for SVD, 1.45 for TF-IDF and 1.49 for MiniLM.','The React demo lets you switch profiles and compare precomputed picks with what’s popular across the catalogue.','deacff','503480'],
  ['The Missing Artifact','XR','Question a museum employee and catch contradictions in VR.','Unity · C# · OpenXR','the-missing-artifact-vr','A detective game for Meta Quest 3. You can ask questions aloud or choose one of twelve notebook entries to prompt an interview.','The central interaction is checking a witness’s account against known facts. Finding four contradictions reveals the story behind the missing object.','76e4df','195264','https://youtu.be/2SVnLfyGh_Q'],
  ['StreamGate','Systems','Watch how a TCP load balancer responds when a server fails.','C · Python · TCP','c-load-balancer','StreamGate forwards TCP streams to healthy servers. A Python simulator produces repeatable traffic and failures so you can see how the proxy behaves.','I built it to study the relationship between routing, health checks and resource use. The local metrics endpoint exposes the results while a test is in progress.','8de4ab','23534b'],
@@ -373,9 +377,11 @@ const ext='<svg aria-hidden="true"><use href="#arr"/></svg>';
 const station='https://daniel-aguilar03.github.io/dead-air-vr/';
 function showProject(n){
  const j=catalog[n], box=$('#detail'),url=j[4].startsWith('https:')?j[4]:'https://github.com/daniel-aguilar03/'+j[4];
- box.innerHTML='<div class="detailBody"><h3 id="detailTitle">'+j[0]+'</h3><div class="tags">'+j[3]+'</div><p>'+j[5]+'</p><p>'+j[6]+'</p><div class="detailLinks"><a href="'+url+'">View on GitHub '+ext+'</a>'+(j[9]?'<a href="'+j[9]+'">'+(j[4]==='dead-air-vr'?'Game website':'Walkthrough')+' '+ext+'</a>':'')+'</div></div>';
+ box.innerHTML='<div class="detailBody"><h3 id="detailTitle">'+j[0]+'</h3><div class="tags">'+j[3]+'</div><p>'+j[5]+'</p><p>'+j[6]+'</p><div class="detailLinks"><a href="'+url+'">View on GitHub '+ext+'</a>'+(j[9]?'<a href="'+j[9]+'">'+(j[4]==='dead-air-vr'?'Game website':j[4]==='contextify'?'Try the demo':'Walkthrough')+' '+ext+'</a>':'')+'</div></div>';
  if(j[4]==='dead-air-vr'){
   box.innerHTML='<img class="gameStill" src="'+station+'media/reactor-floor.webp" alt="The reactor room as seen by the player working on the valves.">'+box.innerHTML
+ }else if(j[4]==='contextify'){
+  box.innerHTML='<a class="reviewPreview" href="'+j[9]+'" aria-label="Open Contextify sample review"><img src="contextify-map.jpg" alt="Contextify file map highlighting payment.ts in a checkout flow."></a>'+box.innerHTML
  }else box.prepend(cover(n));
  $('dialog').showModal();$('dialog').scrollTop=0
 }
