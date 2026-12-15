@@ -16,11 +16,11 @@ h1,h2,h3,p{margin:0}a,button{font:inherit;color:inherit;background:none;text-dec
 a:hover,button:hover{color:var(--warm)}:focus-visible{outline:3px solid #ffb173;outline-offset:5px}
 svg{height:1em;width:1em;fill:none;stroke:currentColor;stroke-width:2;flex:none}.defs{display:none}.wrap{width:min(84%,1280px);margin-inline:auto}
 .skip{position:fixed;z-index:10;top:-100px;background:var(--bg);padding:1em}.skip:focus{top:5px}
-header,.headerEnd,nav,.talk,.logo,.actions,.hello,.primary,.hud,.location,.switch,.switch button,.social,.icon,.eyebrow,.sectionhead,.sectionhead a,.tabs,footer,.detailLinks,.detailLinks a{display:flex;align-items:center}
+header,.logo,.actions,.hello,.primary,.hud,.switch,.switch button,.social,.icon,.eyebrow,.sectionhead,.sectionhead a,.tabs,footer,.detailLinks,.detailLinks a{display:flex;align-items:center}
 header{position:absolute;inset:0 0 auto;justify-content:space-between;z-index:4;height:clamp(76px,11.5vh,112px);font:14px var(--mono)}
 .logo{gap:12px;font-size:19px;letter-spacing:-1.2px}.logo svg{color:var(--warm);width:32px;height:28px;shape-rendering:crispEdges}.logo span,h2 span{color:var(--warm)}.logo:hover svg{animation:jump .42s steps(5)}@keyframes jump{50%{transform:translateY(-7px) rotate(-10deg)}}
-nav{gap:clamp(20px,3.3vw,56px)}.headerEnd{gap:18px}.talk{border:1px solid #fff6e69c;padding:12px 16px;gap:12px;border-radius:3px}.talk:hover{border-color:var(--warm)}
-.icon,.switch button,.social{justify-content:center;min-height:42px;min-width:36px}.icon{font-size:17px}#menu{display:none}
+
+.icon,.switch button,.social{justify-content:center;min-height:42px;min-width:36px}.icon{font-size:18px;min-width:44px;min-height:44px;margin-right:-12px}
 .hero{height:100vh;height:100svh;min-height:660px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#100f29,#653873 55%,#110e25)}
 #sky,.shade{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-2;image-rendering:pixelated}
 .shade{z-index:-1;background:linear-gradient(0deg,var(--sceneInk,#0e0c20) 0%,transparent 13%),linear-gradient(90deg,rgba(12,9,32,.84) 0%,rgba(14,10,34,.68) 26%,rgba(19,12,37,.38) 43%,transparent 63%)}
@@ -32,8 +32,8 @@ h1{margin:clamp(18px,2.9vh,32px) 0 clamp(22px,3.5vh,36px);width:min(41vw,68vh,63
 .primary{background:var(--warm);color:#21152a;clip-path:var(--clip);font:bold 15px var(--mono);letter-spacing:-.03em;gap:20px;padding:17px 23px 19px;box-shadow:inset 0 -4px #cb6047;margin-right:10px;justify-content:center}
 .primary:hover,.primary:focus-visible{color:#130e22;background:#ffb689;transform:translateY(-3px)}.primary:active{transform:translateY(2px)}.primary svg{width:18px;height:18px;stroke-width:2.4}
 .social{font-size:24px}.social:hover{transform:translateY(-3px)}
-.hud{position:absolute;bottom:clamp(18px,3.7vh,42px);left:0;right:0;justify-content:space-between;font:13px var(--mono);text-shadow:0 1px 4px #100c23}
-.location{gap:10px}.location svg{width:16px;height:16px;color:var(--warm)}.location b{background:#b4aec8;width:3px;height:3px}.location time{color:#d8cfe8}
+.hud{position:absolute;bottom:clamp(18px,3.7vh,42px);left:0;right:0;justify-content:flex-end;font:13px var(--mono);text-shadow:0 1px 4px #100c23}
+
 .switch{gap:2px}.switch span{min-width:9ch;text-align:center}.switch button{font-size:18px}.switch button:last-child{transform:rotate(180deg)}.switch button:hover{background:#ffffff19}
 .section{padding:clamp(74px,8vw,118px) 0;border-top:1px solid var(--line)}#work{border:0}
 .eyebrow{text-transform:uppercase;font-size:13px;letter-spacing:.1em;margin-bottom:22px}.eyebrow svg{width:16px;height:16px}
@@ -55,21 +55,21 @@ dialog::backdrop{background:#080619c9;backdrop-filter:blur(6px)}#close{position:
 .detailBody{padding:32px}.detailBody h3{font-size:31px}.detailLinks{gap:22px;flex-wrap:wrap;margin-top:26px}.detailLinks a{color:#ffae7d;padding:6px 0}.detailLinks a:hover{text-decoration:underline}
 .reveal{transition:opacity .65s,transform .65s,color .2s}.waiting{opacity:0;transform:translateY(26px)}.waiting .metrics em{transform:scaleX(0)}
 @media(max-width:1000px){
-.wrap{width:88%}#projects{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:20px}.headerEnd{gap:8px}.intro p{font-size:16px}
+.wrap{width:88%}#projects{grid-template-columns:repeat(2,minmax(0,1fr))}.intro p{font-size:16px}
 }
 @media(max-width:800px){
-#menu{display:grid;place-content:center;gap:6px;width:38px;height:42px}#menu i{width:20px;height:2px;background:currentColor}nav{display:none}nav.open{position:absolute;display:flex;flex-direction:column;align-items:stretch;background:#191331;right:0;top:85%;padding:16px;width:min(280px,100%);border:1px solid #64517a;gap:0}nav a{padding:15px}.logo{font-size:17px;gap:8px}.logo svg{width:27px}.talk{font-size:12px;padding:10px;gap:7px}
+.logo{font-size:17px;gap:8px}.logo svg{width:27px}
 .role,.about{grid-template-columns:1fr;gap:18px}
 }
 @media(max-aspect-ratio:94/100),(max-width:660px){
 .hero{min-height:740px}.shade{background:linear-gradient(0deg,#0e0c20 0%,transparent 12%),linear-gradient(180deg,#100d2644 12%,#100c2891 42%,transparent 64%)}
 .lead{align-items:flex-start;padding-top:clamp(96px,13svh,180px)}
-h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw,18px);max-width:39ch;line-height:1.48}.hello{font-size:15px;gap:10px}.hello svg{width:16px;height:16px}.actions{gap:13px;margin-top:22px}.primary{font-size:14px;padding:15px 18px 17px;gap:13px}.hud{font-size:12px;bottom:14px}.switch{gap:0}.switch span{min-width:8ch}.location{gap:6px}.social{font-size:22px}.location svg{width:14px}
+h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw,18px);max-width:39ch;line-height:1.48}.hello{font-size:15px;gap:10px}.hello svg{width:16px;height:16px}.actions{gap:13px;margin-top:22px}.primary{font-size:14px;padding:15px 18px 17px;gap:13px}.hud{font-size:12px;bottom:14px}.switch{gap:0}.switch span{min-width:8ch}.social{font-size:22px}
 }
 @media(max-width:660px){
-#projects{grid-template-columns:1fr;gap:36px}.sectionhead{align-items:start;flex-direction:column}.tabs{margin:23px 0 26px;font-size:13px;justify-content:flex-start;gap:20px}.card .caption{margin-top:16px}.role{padding:30px 0}.metrics div{gap:10px;font-size:12px}.detailBody{padding:24px}.about p,.role p,dialog p{font-size:16px}.record>div{font-size:15px}.location time{font-size:11px}footer{font-size:11px}.headerEnd{gap:6px}.logo{font-size:16px}.section{padding-top:64px}.intro p{max-width:36ch}
+#projects{grid-template-columns:1fr;gap:36px}.sectionhead{align-items:start;flex-direction:column}.tabs{margin:23px 0 26px;font-size:13px;justify-content:flex-start;gap:20px}.card .caption{margin-top:16px}.role{padding:30px 0}.metrics div{gap:10px;font-size:12px}.detailBody{padding:24px}.about p,.role p,dialog p{font-size:16px}.record>div{font-size:15px}footer{font-size:11px}.logo{font-size:16px}.section{padding-top:64px}.intro p{max-width:36ch}
 }
-@media(max-width:370px){.talk{display:none}.switch button{min-width:28px}.location b,.location time{display:none}}
+@media(max-width:370px){.switch button{min-width:28px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .still *{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
 
@@ -100,7 +100,6 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol>
 <symbol id="spark" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M7 0h2v4h2v2h2v1h3v2h-4v2h-2v2H9v3H7v-3H6v-2H4V9H0V7h3V6h2V4h2Z"/></symbol>
@@ -109,9 +108,7 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 <a href="#work" class="skip">Skip to projects</a>
 <header class="wrap">
 <a class="logo" href="#home" aria-label="Daniel Aguilar, home"><svg><use href="#bot"/></svg><b>daniel<span>.exe</span></b></a>
-<nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
-<div class="headerEnd"><button id="motion" class="icon" aria-label="Pause animation"><svg><use href="#pause"/></svg></button><a class="talk" href="#contact">Get in touch <svg><use href="#arr"/></svg></a>
-<button id="menu" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button></div>
+<button id="motion" class="icon" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
 </header>
 <main>
 <section class="hero" aria-label="Introduction">
@@ -123,7 +120,6 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 <div class="actions"><a class="primary" href="#work">View projects <svg><use href="#down"/></svg></a><a class="social" aria-label="GitHub profile" href="https://github.com/daniel-aguilar03"><svg><use href="#git"/></svg></a><a class="social" aria-label="LinkedIn profile" href="https://www.linkedin.com/in/daniel-aguilar-polanco-813171283/"><svg><use href="#in"/></svg></a></div>
 </div></div>
 <div class="wrap hud">
-<div class="location"><svg><use href="#pin"/></svg> Madrid, ES <b></b> <time id="clock"></time></div>
 <div class="switch"><button aria-label="Previous landscape" id="prev"><svg><use href="#back"/></svg></button><span aria-live="polite" id="sceneName">Sunset</span><button aria-label="Next landscape" id="next"><svg><use href="#back"/></svg></button></div>
 </div>
 </section>
@@ -388,7 +384,7 @@ function showProject(n){
 
 $('#close').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')&&!$('#detail').contains(e.target))$('dialog').close()};
-const order=[6,0,1,2,3,4,5];
+const order=[0,1,4,3,2,5,6];
 order.forEach(n=>{
  const j=catalog[n];
  const b=document.createElement('button');b.className='card reveal';b.dataset.kind=j[1];b.setAttribute('aria-haspopup','dialog');
@@ -406,12 +402,6 @@ document.querySelectorAll('.tabs button').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(v=>v.setAttribute('aria-pressed',v===btn));
  document.querySelectorAll('.card').forEach(v=>{v.hidden=btn.textContent!=='All'&&v.dataset.kind!==btn.textContent; if(!paused&&!v.hidden)v.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:300})});
 });
-function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').setAttribute('aria-label',open?'Close navigation':'Open navigation')}
-$('#menu').onclick=()=>menu(!$('nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'});
-function tick(){$('#clock').textContent=clock.format(new Date())}tick();setInterval(tick,1000);
 // Disassemble the custom lettering in the first 45% of a scroll.
 const letters=$('h1 svg path'), word=letters.getAttribute('d');
 const runs=Array.from(word.matchAll(/M(\d+) (\d+)h(\d+)v1H\d+z/g),m=>[+m[1],+m[2],+m[3]]);
