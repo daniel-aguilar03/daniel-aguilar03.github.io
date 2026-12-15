@@ -72,6 +72,21 @@ h1{width:min(76vw,39svh,430px);margin:18px 0}.intro p{font-size:clamp(14px,3.8vw
 @media(max-width:370px){.talk{display:none}.switch button{min-width:28px}.location b,.location time{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .still *{transition:none!important;animation:none!important}.still{scroll-behavior:auto}
+
+.card.featured:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:4%;background:linear-gradient(110deg,#1e1b38,#16142c);clip-path:var(--clip)}
+.featureCopy{display:block;padding:26px 32px 26px 0}
+.featured .art{height:100%;object-fit:cover;min-height:262px;clip-path:none}
+.featured .caption{margin:13px 0}
+.featured .caption b{font-size:clamp(24px,2.3vw,36px)}
+.featureLabel,.watch{display:block;font:600 13px var(--mono);letter-spacing:.04em;color:#88dce6}
+.featureLabel{text-transform:uppercase}
+.watch{color:var(--warm);margin-top:20px}
+#detail video{width:100%;display:block;aspect-ratio:16/9;background:#090817}
+@media(max-width:800px){
+.card.featured:not([hidden]){grid-template-columns:100%;gap:0}
+.featured .art{min-height:0;height:auto}
+.featureCopy{padding:23px}
+}
 </style>
 </head>
 <body id="home">
@@ -305,7 +320,8 @@ const catalog=[
  ['The Missing Artifact','XR','Question a museum employee and catch contradictions in VR.','Unity · C# · OpenXR','the-missing-artifact-vr','A detective game for Meta Quest 3. You can ask questions aloud or choose one of twelve notebook entries to prompt an interview.','The central interaction is checking a witness’s account against known facts. Finding four contradictions reveals the story behind the missing object.','76e4df','195264','https://youtu.be/2SVnLfyGh_Q'],
  ['StreamGate','Systems','Watch how a TCP load balancer responds when a server fails.','C · Python · TCP','c-load-balancer','StreamGate forwards TCP streams to healthy servers. A Python simulator produces repeatable traffic and failures so you can see how the proxy behaves.','I built it to study the relationship between routing, health checks and resource use. The local metrics endpoint exposes the results while a test is in progress.','8de4ab','23534b'],
  ['Driver Fatigue Detection','AI & ML','Detect signs of drowsiness from a live camera feed.','PyTorch · OpenCV · MediaPipe','driver-fatigue-detection','Our team combined MobileNetV2 predictions and facial landmarks to recognise yawns, prolonged eye closure and head movement. A two-gesture sequence activates the prototype.','I worked on detection errors and refactored the code. One lesson from testing was that a single frame can be misleading, so the system considers changes across consecutive frames.','ff94bc','713562'],
- ['VR Table Tennis','XR','Practise returns against different spin, speed and wind settings.','Unity · C# · OpenXR','vr-table-tennis-trainer','A training prototype for Meta Quest. You control a paddle and try to return machine-fed balls into target zones.','I modelled the ball’s path with gravity, quadratic drag and a lift force from spin. Switching between topspin and backspin makes the difference visible on the same drill.','ffc478','784135','https://youtu.be/xuSDYGRPgAA']
+ ['VR Table Tennis','XR','Practise returns against different spin, speed and wind settings.','Unity · C# · OpenXR','vr-table-tennis-trainer','A training prototype for Meta Quest. You control a paddle and try to return machine-fed balls into target zones.','I modelled the ball’s path with gravity, quadratic drag and a lift force from spin. Switching between topspin and backspin makes the difference visible on the same drill.','ffc478','784135','https://youtu.be/xuSDYGRPgAA'],
+ ['Dead Air at Bellwether Station','XR','Three players in separate rooms must piece together clues to stop a reactor meltdown.','Co-op VR · Quest 3 / 3S · Mac','dead-air-vr','Olivier Morsink and I built Dead Air for our virtual reality course at the University of Georgia. One player works on the reactor, one has the field manual and one can see the security cameras.','Each shift changes how the team works together. Two players have to lock a bypass in sync, then the crew has to keep the reactor stable while security restores power.','64deef','16567a','https://daniel-aguilar03.github.io/dead-air-vr/']
 ];
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, mode=0, art, W,H, stars=[],dust=[],flares=[],time=0,frame=0,last=0;
 const mouse={x:-500,y:-500}, artwork=[];
@@ -335,6 +351,17 @@ function genreIcon(n,w=168,h=100){
  for(let i=0;i<64;i++){let j=Math.round(18*Math.sin(i/63*Math.PI));p(52+i,50-j,1,j*2,l)}
  disk(84,50,18,a);disk(84,50,12,k);disk(79,46,4,l);
  for(let x of [43,110])for(let y of [23,76]){p(x,y,15,2,a);p(x+(x===43?0:13),y===23?y:y-12,2,14,a)}
+ }else if(n===6){
+ // Field radio with amber transmission indicators
+ for(const sign of [-1,1])for(let r of [11,18,25])for(let i=-9;i<=9;i++){
+   let angle=i*.071; p(84+sign*(17+Math.cos(angle)*r),47+Math.sin(angle)*r,2,2,r===25?a:l)
+ }
+ rect(69,8,7,24,k);p(71,10,2,18,'89a2bc');rect(68,19,9,11,d);rect(91,21,9,10,d);
+ rect(60,33,8,14,'ff9550');rect(62,51,6,9,d);rect(64,26,40,60,d);rect(64,26,40,56,a);
+ p(68,29,27,2,l);rect(69,33,30,18,k);p(72,36,24,12,'14374f');
+ [2,3,6,8,4,10,7,3,4,2].forEach((v,j)=>p(74+j*2,42-Math.round(v/2),1,v,l));
+ for(let y=55;y<=67;y+=4)p(71,y,26,2,k);
+ rect(70,72,7,6,k);rect(79,72,7,6,k);rect(88,72,10,6,'ff974f');p(90,74,5,1,l);
  }else{
  line(84,49,56,76,k,12);line(84,49,56,76,l,8);disk(92,44,25,k);disk(92,43,23,d);disk(90,40,22,a);line(76,29,86,24,l,3);disk(56,30,9,k);disk(56,29,7,l);p(52,26,4,2,'ffffff')
  }
@@ -343,16 +370,27 @@ function genreIcon(n,w=168,h=100){
 const thumbs=catalog.map((v,n)=>genreIcon(n));
 function cover(n){const el=layer(168,100);el.className='art';el.setAttribute('aria-hidden','true');el.getContext('2d').drawImage(thumbs[n],0,0);return el}
 const ext='<svg aria-hidden="true"><use href="#arr"/></svg>';
+const station='https://daniel-aguilar03.github.io/dead-air-vr/';
 function showProject(n){
  const j=catalog[n], box=$('#detail'),url=j[4].startsWith('https:')?j[4]:'https://github.com/daniel-aguilar03/'+j[4];
- box.innerHTML='<div class="detailBody"><h3 id="detailTitle">'+j[0]+'</h3><div class="tags">'+j[3]+'</div><p>'+j[5]+'</p><p>'+j[6]+'</p><div class="detailLinks"><a href="'+url+'">View on GitHub '+ext+'</a>'+(j[9]?'<a href="'+j[9]+'">Walkthrough '+ext+'</a>':'')+'</div></div>';
- box.prepend(cover(n));$('dialog').showModal();$('dialog').scrollTop=0
+ box.innerHTML='<div class="detailBody"><h3 id="detailTitle">'+j[0]+'</h3><div class="tags">'+j[3]+'</div><p>'+j[5]+'</p><p>'+j[6]+'</p><div class="detailLinks"><a href="'+url+'">View on GitHub '+ext+'</a>'+(j[9]?'<a href="'+j[9]+'">'+(j[4]==='dead-air-vr'?'Game website':'Walkthrough')+' '+ext+'</a>':'')+'</div></div>';
+ if(j[4]==='dead-air-vr'){
+  box.innerHTML='<video aria-label="Dead Air trailer, 36 seconds" controls playsinline preload="metadata" poster="'+station+'media/shift-ad-cover.webp"><source src="'+station+'media/shift-ad.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="'+station+'media/shift-ad.vtt"></video>'+box.innerHTML
+ }else box.prepend(cover(n));
+ $('dialog').showModal();$('dialog').scrollTop=0
 }
+$('dialog').onclose=()=>{const video=$('#detail video');if(video)video.pause()};
 $('#close').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')&&!$('#detail').contains(e.target))$('dialog').close()};
-catalog.forEach((j,n)=>{
+const order=[6,0,1,2,3,4,5];
+order.forEach(n=>{
+ const j=catalog[n];
  const b=document.createElement('button');b.className='card reveal';b.dataset.kind=j[1];b.setAttribute('aria-haspopup','dialog');
  b.innerHTML='<span class="caption"><b>'+j[0]+'</b>'+ext+'</span><span class="desc">'+j[2]+'</span><span class="tags">'+j[3]+'</span>';
+ if(j[4]==='dead-air-vr'){
+  b.classList.add('featured');
+  b.innerHTML='<span class="featureCopy"><span class="featureLabel">Featured game · UGA</span>'+b.innerHTML+'<span class="watch">▶ &nbsp;Watch trailer · 0:36</span></span>'
+ }
  const pic=cover(n);b.prepend(pic);$('#projects').appendChild(b);b.onclick=()=>showProject(n);
  const item={pic,n,fx:0,fy:0,hover:false};artwork.push(item);
  b.onpointermove=e=>{let q=b.getBoundingClientRect();item.hover=true;item.fx=(e.clientX-q.left)/q.width;item.fy=clamp((e.clientY-q.top)/pic.clientHeight)};
